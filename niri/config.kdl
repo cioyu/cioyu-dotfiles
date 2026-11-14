@@ -325,7 +325,7 @@ cursor {
 window-rule {
     geometry-corner-radius 16
     clip-to-geometry true
-    opacity 0.8
+    opacity 1.0
     draw-border-with-background false
     background-effect {
         blur false
@@ -342,15 +342,6 @@ window-rule {
     default-column-width {}
 }
 
-window-rule {
-    match app-id="^mpv$"
-    opacity 1.0
-}
-
-window-rule {
-    match app-id="^imv$"
-    opacity 1.0
-}
 
 
 window-rule {
@@ -379,14 +370,12 @@ window-rule {
 
 window-rule {
     match app-id="^dbx$"
-    // 关键：覆盖 Niri 默认的不透明行为
     opacity 0.9
     default-column-width { proportion 0.7; }
 }
 
 window-rule {
     match app-id="^kitty$"
-    // 关键：覆盖 Niri 默认的不透明行为
     opacity 1.0
     default-column-width { proportion 0.7; }
     draw-border-with-background false
