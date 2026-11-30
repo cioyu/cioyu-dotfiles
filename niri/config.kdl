@@ -69,6 +69,12 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
+// 配置输入法环境
+environment {
+    QT_IM_MODULE "fcitx"
+    XMODIFIERS "@im=fcitx"
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -273,6 +279,8 @@ spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "awww-daemon" "--namespace" "backdrop"
 spawn-at-startup "setbz.sh"
+spawn-at-startup "fcitx5"
+spawn-at-startup "flclash"
 
 layer-rule {
     match namespace="^awww-daemonbackdrop$"
@@ -431,7 +439,7 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="打开终端" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="打开应用启动器" { spawn "fuzzel"; }
-    Mod+L hotkey-overlay-title="锁屏: swaylock" { spawn "swaylock"; }
+    Mod+L hotkey-overlay-title="锁屏: swaylock" { spawn-sh "swaylock -C $HOME/.config/swaylock/config"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
