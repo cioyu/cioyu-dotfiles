@@ -1,2 +1,5 @@
-awww img ~/Pictures/Screenshots/image_0000014.png --namespace backdrop
-awww img ~/Pictures/Screenshots/image_0000014.png
+#!/bin/sh
+for file in "$@"; do
+    awww img "$file" --namespace backdrop
+    awww img "$file"
+done
