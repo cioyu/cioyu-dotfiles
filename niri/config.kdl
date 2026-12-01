@@ -373,7 +373,7 @@ window-rule {
 window-rule {
     match app-id="^code-oss$"
     default-column-width { proportion 1.0; }
-    opacity 0.9
+    opacity 0.85
 }
 
 window-rule {
@@ -440,6 +440,7 @@ binds {
     Mod+T hotkey-overlay-title="打开终端" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="打开应用启动器" { spawn "fuzzel"; }
     Mod+L hotkey-overlay-title="锁屏: swaylock" { spawn-sh "swaylock -C $HOME/.config/swaylock/config"; }
+    Mod+Z hotkey-overlay-title="打开文件管理器: luciole" { spawn-sh "luciole"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
