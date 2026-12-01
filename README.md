@@ -1,5 +1,7 @@
 # 一个自用的Arch配置
 
+![效果图](https://blog.cioyu.top/arch.webp)
+
 ## 使用
 
 - 确保安装好了arch
