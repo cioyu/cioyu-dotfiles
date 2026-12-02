@@ -25,9 +25,10 @@ export http_proxy="http://127.0.0.1:7890"
 export https_proxy="http://127.0.0.1:7890"
 export all_proxy="socks5://127.0.0.1:7890"
 
-enable -f /usr/lib/bash/libflyline.so flyline
+if [ -d "$HOME/.bashrc.d" ]; then
+    for f in "$HOME"/.bashrc.d/*.sh; do
+        [ -r "$f" ] && . "$f"
+    done
+fi
 
-export PATH="$PATH:/home/cioyu/Projects/shell"
-# uv
-export PATH="/home/cioyu/.local/bin:$PATH"
-. "$HOME/.cargo/env"
+export PATH="$PATH:$HOME/Projects/shell"
