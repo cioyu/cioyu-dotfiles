@@ -34,7 +34,8 @@ if ! grep -q "^\[archlinuxcn\]" /etc/pacman.conf; then
 Server = https://mirrors.tuna.tsinghua.edu.cn/archlinuxcn/\$arch
 EOF
 
-    sudo pacman -Sy --noconfirm
+    # 完整升级，避免只刷新数据库造成部分升级
+    sudo pacman -Syu || exit 1
 fi
 
 PACKAGES=( archlinuxcn-keyring lsd bat blueman kitty wf-recorder brightnessctl power-profiles-daemon pipewire
@@ -75,25 +76,25 @@ for entry in "${AUR_PACKAGES[@]}"; do
 done
 
 config_step ".bashrc"
-cp .bashrc ~/.bashrc
+cp --backup=numbered .bashrc ~/.bashrc
 
 config_step "niri"
 mkdir -p ~/.config/niri
-cp ./niri/config.kdl ~/.config/niri/config.kdl
+cp --backup=numbered ./niri/config.kdl ~/.config/niri/config.kdl
 
 config_step "kitty"
 mkdir -p ~/.config/kitty
-cp ./kitty/kitty.conf ~/.config/kitty/kitty.conf
+cp --backup=numbered ./kitty/kitty.conf ~/.config/kitty/kitty.conf
 
 config_step "mako"
 mkdir -p ~/.config/mako
-cp ./mako/config ~/.config/mako/config
+cp --backup=numbered ./mako/config ~/.config/mako/config
 makoctl reload
 
 config_step "waybar"
-cp -r ./waybar/ ~/.config/
+mkdir -p ~/.config/waybar
+cp -r --backup=numbered ./waybar/. ~/.config/waybar/
 chmod +x ~/.config/waybar/record.sh
-cp ./waybar/power_menu.xml ~/.config/waybar/power_menu.xml
 
 
 config_step "locale"
@@ -109,13 +110,16 @@ EOF
 fi
 
 config_step "fastfetch"
-cp -r ./fastfetch/ ~/.config/fastfetch
+mkdir -p ~/.config/fastfetch
+cp -r --backup=numbered ./fastfetch/. ~/.config/fastfetch/
 
 config_step "shell"
-cp -r ./shell/ ~/Projects/
+mkdir -p ~/Projects/shell
+cp -r --backup=numbered ./shell/. ~/Projects/shell/
 
 config_step "cursor"
-cp -r ./cursor/ASUS/ ~/.local/share/icons
+mkdir -p ~/.local/share/icons/ASUS
+cp -r ./cursor/ASUS/. ~/.local/share/icons/ASUS/
 
 
 gum style --foreground 82 "Setup complete"
