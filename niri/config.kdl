@@ -278,7 +278,6 @@ layout {
 spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "awww-daemon" "--namespace" "backdrop"
-spawn-at-startup "setbz.sh"
 spawn-at-startup "fcitx5"
 spawn-at-startup "flclash"
 

@@ -21,9 +21,12 @@ if [ "$TERM" = "xterm-kitty" ]; then
 fi
 
 export EDITOR="vim"
-export http_proxy="http://127.0.0.1:7890"
-export https_proxy="http://127.0.0.1:7890"
-export all_proxy="socks5://127.0.0.1:7890"
+# 仅当本地代理端口在监听时才设置代理
+if (exec 3<>/dev/tcp/127.0.0.1/7890) 2>/dev/null; then
+    export http_proxy="http://127.0.0.1:7890"
+    export https_proxy="http://127.0.0.1:7890"
+    export all_proxy="socks5://127.0.0.1:7890"
+fi
 
 if [ -d "$HOME/.bashrc.d" ]; then
     for f in "$HOME"/.bashrc.d/*.sh; do
