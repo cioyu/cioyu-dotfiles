@@ -49,6 +49,31 @@ for pkg in "${PACKAGES[@]}"; do
     install_pkg $pkg
 done
 
+# 可选的 AUR 软件，格式："包名:用途"
+AUR_PACKAGES=(
+    "luciole:文件管理器（快捷键 Mod+Z）"
+)
+
+for entry in "${AUR_PACKAGES[@]}"; do
+    pkg="${entry%%:*}"
+    desc="${entry#*:}"
+
+    if pacman -Q "$pkg" &> /dev/null; then
+        gum style --foreground 82 "$pkg already installed"
+        continue
+    fi
+
+    gum confirm --default=false "是否从 AUR 安装 $pkg？用途：$desc" || continue
+
+    # paru 来自上面添加的 archlinuxcn 源，需要时才安装
+    if ! command -v paru &> /dev/null; then
+        sudo pacman -S --needed base-devel paru || break
+    fi
+
+    # 不加 --noconfirm，保留 PKGBUILD 审阅
+    paru -S "$pkg" || gum style --foreground 196 "$pkg 安装失败，已跳过"
+done
+
 config_step ".bashrc"
 cp .bashrc ~/.bashrc
 
