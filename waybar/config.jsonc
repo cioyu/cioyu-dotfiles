@@ -30,11 +30,11 @@
         "custom/power"
     ],
     "custom/record": {
-        "exec": "/home/cioyu/.config/waybar/record.sh --status",
+        "exec": "$HOME/.config/waybar/record.sh --status",
         "interval": "once",
         "signal": 8,
         "format": "{}",
-        "on-click": "/home/cioyu/.config/waybar/record.sh"
+        "on-click": "$HOME/.config/waybar/record.sh"
     },
     "niri/workspaces": {
         "format": "{index}",
