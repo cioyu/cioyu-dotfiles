@@ -323,11 +323,8 @@ animations {
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
-// 24、32、36、48、64、72、96
-cursor {
-    xcursor-theme "ASUS"
-    xcursor-size 36
-}
+// 光标设置由 setcursor.sh 写入 cursor.kdl，没有该文件时使用默认光标
+include optional=true "cursor.kdl"
 
 
 window-rule {

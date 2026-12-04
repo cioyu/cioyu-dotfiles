@@ -117,9 +117,5 @@ config_step "shell"
 mkdir -p ~/Projects/shell
 cp -r --backup=numbered ./shell/. ~/Projects/shell/
 
-config_step "cursor"
-mkdir -p ~/.local/share/icons/ASUS
-cp -r ./cursor/ASUS/. ~/.local/share/icons/ASUS/
-
 
 gum style --foreground 82 "Setup complete"
