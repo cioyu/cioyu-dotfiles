@@ -13,11 +13,18 @@ cd cioyu-dotfiles && ./install
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/cioyu/cioyu-dotfiles/refs/heads/main/install.sh)"
 ```
 
-## 光标
+## 脚本
 
-仓库不附带光标主题。安装后用 `setcursor.sh` 设置：
+位于 `~/Projects/shell`。
+
+| 脚本 | 用途 |
+|---|---|
+| `setbz.sh 图片` | 设置壁纸（含 backdrop 和 swaylock 锁屏背景） |
+| `fonts.sh` | 搜索已安装字体，查看字体文件和信息 |
+| `setcursor.sh [主题或目录] [大小]` | 安装、切换光标，不带参数时列出可用主题 |
+
+仓库不附带光标主题，需要自行准备：
 
 ```bash
-setcursor.sh                     # 列出可用主题
-setcursor.sh ~/Downloads/ASUS 36  # 从本地目录安装并启用
+setcursor.sh ~/Downloads/ASUS 36
 ```
