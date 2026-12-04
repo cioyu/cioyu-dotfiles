@@ -323,9 +323,10 @@ animations {
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
+// 24、32、36、48、64、72、96
 cursor {
     xcursor-theme "ASUS"
-    xcursor-size 24
+    xcursor-size 36
 }
 
 
