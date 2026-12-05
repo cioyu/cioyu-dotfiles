@@ -11,7 +11,7 @@ install_pkg() {
     fi
 }
 
-CONFIG_TOTAL=10
+CONFIG_TOTAL=8
 CONFIG_CURRENT=0
 
 config_step() {
@@ -42,7 +42,7 @@ PACKAGES=( archlinuxcn-keyring lsd bat blueman kitty wf-recorder brightnessctl p
     libappindicator awww mpv flclash ttf-lxgw-wenkai ttf-lxgw-wenkai-mono fcitx5 fcitx5-chinese-addons
     fcitx5-configtool fcitx5-qt ttf-jetbrains-mono-nerd fastfetch swaylock
     niri waybar mako fuzzel jq imagemagick libnotify wireplumber playerctl
-    pavucontrol vim
+    pavucontrol vim luciole
 )
 TOTAL=${#PACKAGES[@]}
 CURRENT=0
@@ -50,9 +50,10 @@ for pkg in "${PACKAGES[@]}"; do
     install_pkg $pkg
 done
 
+if false; then
 # 可选的 AUR 软件，格式："包名:用途"
 AUR_PACKAGES=(
-    "luciole-git:文件管理器（快捷键 Mod+Z）"
+    ""
 )
 
 for entry in "${AUR_PACKAGES[@]}"; do
@@ -74,6 +75,8 @@ for entry in "${AUR_PACKAGES[@]}"; do
     # 不加 --noconfirm，保留 PKGBUILD 审阅
     paru -S "$pkg" || gum style --foreground 196 "$pkg 安装失败，已跳过"
 done
+
+fi
 
 config_step ".bashrc"
 cp --backup=numbered .bashrc ~/.bashrc
