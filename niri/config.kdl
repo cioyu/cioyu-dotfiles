@@ -431,7 +431,7 @@ binds {
     Mod+T hotkey-overlay-title="打开终端" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="打开应用启动器" { spawn "fuzzel"; }
     Mod+L hotkey-overlay-title="锁屏: swaylock" { spawn-sh "swaylock -C $HOME/.config/swaylock/config"; }
-    Mod+Z hotkey-overlay-title="打开文件管理器: luciole" { spawn-sh "luciole"; }
+    Mod+Z hotkey-overlay-title="打开文件管理器: luciole" { spawn-sh "bennu"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -675,13 +675,14 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 	
-    F6 { screenshot; }	
-    Print { screenshot; }
+    //F6 { screenshot; }	
+    Print { spawn "mark-shot"; }
+    Mod+Shift+S { spawn "mark-shot"; }
     /*Mod+Shift+F6 { spawn "sh" "-c" "wf-recorder -f ~/recording_$(date +%Y%m%d_%H%M%S).mp4"; }
     Mod+Ctrl+F6 { spawn "sh" "-c" "wf-recorder -g \"$(slurp)\" -f ~/recording_$(date +%Y%m%d_%H%M%S).mp4"; }
     Mod+Shift+Q { spawn "killall" "-s" "SIGINT" "wf-recorder"; }*/
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    //Ctrl+Print { screenshot-screen; }
+    //Alt+Print { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here

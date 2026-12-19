@@ -13,7 +13,6 @@
     "modules-center": [
     ],
     "modules-right": [
-	    "custom/record",
         "idle_inhibitor",
         "pulseaudio",
         "network",
@@ -29,13 +28,6 @@
         "tray",
         "custom/power"
     ],
-    "custom/record": {
-        "exec": "$HOME/.config/waybar/record.sh --status",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "on-click": "$HOME/.config/waybar/record.sh"
-    },
     "niri/workspaces": {
         "format": "{index}",
         "format-icons": {

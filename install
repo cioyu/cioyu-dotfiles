@@ -11,7 +11,7 @@ install_pkg() {
     fi
 }
 
-CONFIG_TOTAL=8
+CONFIG_TOTAL=9
 CONFIG_CURRENT=0
 
 config_step() {
@@ -38,11 +38,11 @@ EOF
     sudo pacman -Syu || exit 1
 fi
 
-PACKAGES=( archlinuxcn-keyring lsd bat blueman kitty wf-recorder brightnessctl power-profiles-daemon pipewire
+PACKAGES=( archlinuxcn-keyring lsd bat blueman kitty brightnessctl power-profiles-daemon pipewire
     libappindicator awww mpv flclash ttf-lxgw-wenkai ttf-lxgw-wenkai-mono fcitx5 fcitx5-chinese-addons
     fcitx5-configtool fcitx5-qt ttf-jetbrains-mono-nerd fastfetch swaylock
     niri waybar mako fuzzel jq imagemagick libnotify wireplumber playerctl
-    pavucontrol vim luciole
+    pavucontrol vim
 )
 TOTAL=${#PACKAGES[@]}
 CURRENT=0
@@ -50,10 +50,11 @@ for pkg in "${PACKAGES[@]}"; do
     install_pkg $pkg
 done
 
-if false; then
+#if false; then
 # 可选的 AUR 软件，格式："包名:用途"
 AUR_PACKAGES=(
-    ""
+    "bennu-bin: 文件管理器"
+    "mark-shot-bin: 截图工具"
 )
 
 for entry in "${AUR_PACKAGES[@]}"; do
@@ -76,7 +77,7 @@ for entry in "${AUR_PACKAGES[@]}"; do
     paru -S "$pkg" || gum style --foreground 196 "$pkg 安装失败，已跳过"
 done
 
-fi
+#fi
 
 config_step ".bashrc"
 cp --backup=numbered .bashrc ~/.bashrc
@@ -88,6 +89,10 @@ cp --backup=numbered ./niri/config.kdl ~/.config/niri/config.kdl
 config_step "kitty"
 mkdir -p ~/.config/kitty
 cp --backup=numbered ./kitty/kitty.conf ~/.config/kitty/kitty.conf
+
+config_step "portal"
+mkdir -p ~/.config/xdg-desktop-portal
+cp --backup=numbered ./xdg-desktop-portal/niri-portals.conf ~/.config/xdg-desktop-portal/niri-portals.conf
 
 config_step "mako"
 mkdir -p ~/.config/mako
