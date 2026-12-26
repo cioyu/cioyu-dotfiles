@@ -42,7 +42,7 @@ PACKAGES=( archlinuxcn-keyring lsd bat blueman kitty brightnessctl power-profile
     libappindicator awww mpv flclash ttf-lxgw-wenkai ttf-lxgw-wenkai-mono fcitx5 fcitx5-chinese-addons
     fcitx5-configtool fcitx5-qt ttf-jetbrains-mono-nerd fastfetch swaylock
     niri waybar mako fuzzel jq imagemagick libnotify wireplumber playerctl
-    pavucontrol vim
+    pavucontrol vim ly
 )
 TOTAL=${#PACKAGES[@]}
 CURRENT=0
@@ -115,6 +115,12 @@ if ! grep -q "^LANG=zh_CN.UTF-8$" /etc/locale.conf 2>/dev/null; then
     sudo tee /etc/locale.conf > /dev/null <<EOF
 LANG=zh_CN.UTF-8
 EOF
+fi
+
+config_step "ly"
+if ! systemctl is-enabled --quiet ly@tty2.service; then
+    sudo systemctl disable getty@tty2.service
+    sudo systemctl enable ly@tty2.service
 fi
 
 config_step "fastfetch"
