@@ -11,7 +11,7 @@ install_pkg() {
     fi
 }
 
-CONFIG_TOTAL=9
+CONFIG_TOTAL=10
 CONFIG_CURRENT=0
 
 config_step() {
@@ -53,7 +53,6 @@ done
 #if false; then
 # 可选的 AUR 软件，格式："包名:用途"
 AUR_PACKAGES=(
-    "bennu-bin: 文件管理器"
     "mark-shot-bin: 截图工具"
 )
 
@@ -80,28 +79,29 @@ done
 #fi
 
 config_step ".bashrc"
-cp --backup=numbered .bashrc ~/.bashrc
+cp  .bashrc ~/.bashrc
 
 config_step "niri"
 mkdir -p ~/.config/niri
-cp --backup=numbered ./niri/config.kdl ~/.config/niri/config.kdl
+cp  ./niri/config.kdl ~/.config/niri/config.kdl
 
 config_step "kitty"
 mkdir -p ~/.config/kitty
-cp --backup=numbered ./kitty/kitty.conf ~/.config/kitty/kitty.conf
+cp  ./kitty/kitty.conf ~/.config/kitty/kitty.conf
 
 config_step "portal"
 mkdir -p ~/.config/xdg-desktop-portal
-cp --backup=numbered ./xdg-desktop-portal/niri-portals.conf ~/.config/xdg-desktop-portal/niri-portals.conf
+cp  ./xdg-desktop-portal/niri-portals.conf ~/.config/xdg-desktop-portal/niri-portals.conf
+systemctl --user restart xdg-desktop-portal.service
 
 config_step "mako"
 mkdir -p ~/.config/mako
-cp --backup=numbered ./mako/config ~/.config/mako/config
+cp  ./mako/config ~/.config/mako/config
 makoctl reload
 
 config_step "waybar"
 mkdir -p ~/.config/waybar
-cp -r --backup=numbered ./waybar/. ~/.config/waybar/
+cp -r  ./waybar/. ~/.config/waybar/
 chmod +x ~/.config/waybar/record.sh
 
 
@@ -125,11 +125,11 @@ fi
 
 config_step "fastfetch"
 mkdir -p ~/.config/fastfetch
-cp -r --backup=numbered ./fastfetch/. ~/.config/fastfetch/
+cp -r  ./fastfetch/. ~/.config/fastfetch/
 
 config_step "shell"
 mkdir -p ~/Projects/shell
-cp -r --backup=numbered ./shell/. ~/Projects/shell/
+cp -r  ./shell/. ~/Projects/shell/
 
 
 gum style --foreground 82 "Setup complete"

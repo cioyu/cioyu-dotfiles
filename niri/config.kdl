@@ -281,6 +281,7 @@ spawn-at-startup "awww-daemon" "--namespace" "backdrop"
 spawn-at-startup "fcitx5"
 spawn-at-startup "flclash"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "/usr/lib/pam_kwallet_init"
 
 layer-rule {
     match namespace="^awww-daemonbackdrop$"
@@ -431,7 +432,7 @@ binds {
     Mod+T hotkey-overlay-title="打开终端" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="打开应用启动器" { spawn "fuzzel"; }
     Mod+L hotkey-overlay-title="锁屏: swaylock" { spawn-sh "swaylock -C $HOME/.config/swaylock/config"; }
-    Mod+Z hotkey-overlay-title="打开文件管理器: luciole" { spawn-sh "bennu"; }
+    Mod+Z hotkey-overlay-title="打开文件管理器: luciole" { spawn-sh "$HOME/.local/bin/arke"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
